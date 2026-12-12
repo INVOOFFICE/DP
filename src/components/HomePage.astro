@@ -11,7 +11,6 @@ import Cta from './Cta.astro';
 import ImageCarousel from './ImageCarousel.astro';
 import ServiceCard from './ServiceCard.astro';
 import { Image } from 'astro:assets';
-import heroOffice from '@/assets/photos/hero-office.jpg';
 import blogKlantenservice from '@/assets/blog/klantenservice.webp';
 import blogPersoneelstekort from '@/assets/blog/personeelstekort.jpg';
 import blogMarokko from '@/assets/blog/marokko.webp';
@@ -47,7 +46,7 @@ const stats = [
 <!-- Hero -->
 <section class="relative overflow-hidden bg-brand-950" data-hero>
   <div class="absolute inset-0">
-    <Image src={heroOffice} alt="" priority={true} class="h-full w-full object-cover" widths={[640, 1024, 1600, 2400]} sizes="100vw" />
+    <img src="/og-default.jpg" alt="" class="h-full w-full object-cover" />
     <video
       data-hero-video
       class="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
@@ -56,7 +55,7 @@ const stats = [
       muted
       playsinline
       preload="metadata"
-      poster={heroOffice.src}
+      poster="/og-default.jpg"
       aria-hidden="true"
     >
       <source src="/assets/videos/hero-rotterdam.mp4" type="video/mp4" />
