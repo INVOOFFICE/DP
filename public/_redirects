@@ -1,0 +1,5 @@
+# Permanent redirects (301) from legacy URLs to their new location.
+/nl/diensten/ /diensten/ 301
+/nl/diensten /diensten/ 301
+/nl/receptie-dappel/ /receptie-dappel/ 301
+/nl/receptie-dappel /receptie-dappel/ 301

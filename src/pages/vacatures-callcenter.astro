@@ -1,0 +1,76 @@
+---
+import Base from '@/layouts/Base.astro';
+import { vacancyTitles, featuredVacancy } from '@/data/vacatures';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+import Cta from '@/components/Cta.astro';
+import Icon from '@/components/Icon.astro';
+
+const heroImage = '/images/dp-022-recrutement.webp';
+const heroAlt = 'Rekrutering van meertalige callcenter medewerkers bij DP Services';
+
+const locale = 'nl';
+---
+
+<Base
+  locale={locale}
+  title="Callcenter vacatures"
+  description="Bekijk de openstaande vacatures bij DP Services Contact Center in Tanger, Marokko. Werken in ons offshore callcenter met Nederlandstalig personeel."
+  canonicalPath="/vacatures-callcenter/"
+  alternates={{ nl: '/vacatures-callcenter/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Callcenter', path: '/vacatures-callcenter/' }])]}
+>
+  <section class="overflow-hidden border-b border-brand-100 bg-brand-50/50">
+    <div class="container-page grid gap-10 py-14 lg:grid-cols-[1fr_420px] lg:items-center lg:py-16">
+      <div>
+        <h1 class="font-display text-3xl font-semibold text-brand-900 sm:text-4xl">Onze vacatures</h1>
+        <p class="mt-4 max-w-2xl text-lg text-slate-body">Werken bij DP Services Contact Center in Tanger, Marokko. Bekijk onze openstaande functies.</p>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-3 -z-0 rounded-3xl bg-brand-100/70"></div>
+        <img src={heroImage} alt={heroAlt} loading="eager" fetchpriority="high" decoding="async" width="1536" height="1024" class="relative aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-card-lg)]" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container-page py-14 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-[1fr_360px]">
+        <div class="prose-service">
+          <h2>{featuredVacancy.title}</h2>
+          <p class="text-sm font-semibold text-accent-600">{featuredVacancy.location}</p>
+          <p>{featuredVacancy.summary}</p>
+
+          <h2>Belangrijkste verantwoordelijkheden</h2>
+          <ul>
+            {featuredVacancy.responsibilities.map((r) => <li>{r}</li>)}
+          </ul>
+
+          <h2>Functie-eisen</h2>
+          <ul>
+            {featuredVacancy.requirements.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <div class="rounded-2xl border border-brand-100 bg-brand-50/50 p-7">
+            <h2 class="text-lg font-semibold text-brand-900">Openstaande functies</h2>
+            <ul class="mt-4 space-y-2">
+              {vacancyTitles.map((title) => (
+                <li class="flex items-center gap-2 text-[15px] text-brand-700">
+                  <Icon name="chevron-right" class="h-4 w-4 shrink-0 text-accent-500" />
+                  {title}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-brand-900 p-7 text-white">
+            <h2 class="text-lg font-semibold">Solliciteren?</h2>
+            <p class="mt-2 text-sm leading-relaxed text-brand-200">Stuur uw cv en motivatie naar info@dpservices.eu.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Cta locale={locale} title="Word onderdeel van ons team" />
+</Base>

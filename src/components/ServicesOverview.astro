@@ -1,0 +1,62 @@
+---
+import type { Locale } from '@/data/site';
+import { getServicesByCategory, categoryLabels } from '@/data/services';
+import ServiceCard from './ServiceCard.astro';
+import Cta from './Cta.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const intro: Record<Locale, string[]> = {
+  nl: [
+    'Maak kennis met de callcenter diensten van DP Services Contact Center. Onze dienstverlening is gericht op het optimaliseren van de bereikbaarheid en het contact voor onze opdrachtgevers.',
+    'Onze dienstverlening is primair op te delen in inbound en outbound klantcontact. Wij zijn bekend en ervaren met de verschillende contactkanalen zoals telefonie, e-mail, chat en social media, en ons geavanceerde communicatieplatform integreert naadloos met uw bestaande infrastructuur.',
+  ],
+  fr: [
+    "Découvrez les services de DP Services Contact Center. Nos services sont axés sur l'optimisation de l'accessibilité et du contact pour nos clients.",
+    "Nos prestations se concentrent principalement sur la réception d'appel et l'émission d'appel. Nous sommes expérimentés dans les différents canaux de contact et notre plateforme de communication s'intègre parfaitement à votre infrastructure.",
+  ],
+  es: [
+    'Conozca los servicios de DP Services Contact Center. Nuestro servicio está centrado en optimizar la accesibilidad y el contacto para nuestros clientes.',
+    'Nuestras prestaciones se concentran en la recepción de llamadas y su emisión. Estamos experimentados en varios canales de contacto y nuestra plataforma se integra perfectamente en su infraestructura.',
+  ],
+};
+
+const title: Record<Locale, string> = {
+  nl: 'Callcenter diensten',
+  fr: 'Nos services',
+  es: 'Nuestros servicios',
+};
+---
+
+<section class="border-b border-brand-100 bg-brand-50/50">
+  <div class="container-page py-14 lg:py-16">
+    <h1 class="font-display text-3xl font-semibold text-brand-900 sm:text-4xl">{title[locale]}</h1>
+    <div class="mt-5 max-w-3xl space-y-3 text-lg leading-relaxed text-slate-body">
+      {intro[locale].map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="container-page py-14 lg:py-20">
+    <div class="space-y-16">
+      {(['inbound', 'outbound', 'other'] as const).map((cat) => (
+        <div>
+          <div class="mb-6 flex flex-wrap items-center gap-3 sm:flex-nowrap">
+            <h2 class="font-display text-2xl font-semibold text-brand-900">{categoryLabels[locale][cat]}</h2>
+            <span class="hidden h-px min-w-0 flex-1 bg-brand-100 sm:block"></span>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {getServicesByCategory(cat).map((s) => <ServiceCard service={s} locale={locale} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<Cta locale={locale} title={locale === 'nl' ? 'Op zoek naar callcenter services?' : locale === 'fr' ? "À la recherche de services de centre d'appel ?" : '¿Busca servicios de centro de llamadas?'} />

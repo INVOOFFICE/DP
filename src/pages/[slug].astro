@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '@/layouts/Base.astro';
+import ServicePage from '@/components/ServicePage.astro';
+import ArticlePage from '@/components/ArticlePage.astro';
+import { services, getServiceBySlug, serviceAlternates } from '@/data/services';
+import { blogPosts, getPost } from '@/data/blog';
+import { organizationLd, breadcrumbLd, articleLd, serviceLd } from '@/lib/jsonld';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const servicePaths = services.map((s) => ({
+    params: { slug: s.lang.nl.slug },
+    props: { kind: 'service', serviceId: s.id },
+  }));
+  const articlePaths = blogPosts.map((p) => ({
+    params: { slug: p.slug },
+    props: { kind: 'article', articleSlug: p.slug },
+  }));
+  return [...servicePaths, ...articlePaths];
+};
+
+const { slug } = Astro.params;
+const { kind, articleSlug } = Astro.props as { kind: 'service' | 'article'; serviceId?: string; articleSlug?: string };
+
+let meta: any;
+
+if (kind === 'service') {
+  const service = getServiceBySlug('nl', slug ?? '');
+  if (!service) return Astro.redirect('/404');
+  const c = service.lang.nl;
+  meta = {
+    title: c.title,
+    description: c.short,
+    canonicalPath: `/${c.slug}/`,
+    alternates: serviceAlternates(service),
+    type: 'website',
+    jsonLd: [organizationLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Diensten', path: '/diensten/' }, { name: c.title, path: `/${c.slug}/` }]), serviceLd({ name: c.title, description: c.short, path: `/${c.slug}/`, locale: 'nl' })],
+  };
+} else {
+  const post = getPost(articleSlug ?? '');
+  if (!post) return Astro.redirect('/404');
+  meta = {
+    title: post.title,
+    description: post.excerpt,
+    canonicalPath: `/${post.slug}/`,
+    alternates: { nl: `/${post.slug}/` },
+    type: 'article',
+    jsonLd: [organizationLd, articleLd({ title: post.title, description: post.excerpt, path: `/${post.slug}/`, image: '/og-default.jpg', datePublished: post.date })],
+  };
+}
+
+const isService = kind === 'service';
+const service = isService ? getServiceBySlug('nl', slug ?? '') : undefined;
+const post = isService ? undefined : getPost(articleSlug ?? '');
+---
+
+<Base
+  locale="nl"
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.canonicalPath}
+  alternates={meta.alternates}
+  type={meta.type}
+  jsonLd={meta.jsonLd}
+>
+  {isService && service ? <ServicePage service={service} locale="nl" /> : post ? <ArticlePage post={post} /> : null}
+</Base>

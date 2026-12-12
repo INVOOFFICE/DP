@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# cloudflare
+.wrangler/
+
+# environment
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+lighthouse-reports/
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.zip
+*.tar.gz
+
+# legacy site export (used only by migration/asset scripts, never committed)
+_legacy/
+_backup/

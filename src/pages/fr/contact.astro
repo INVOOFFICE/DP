@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+import ContactPage from '@/components/ContactPage.astro';
+import { organizationLd, breadcrumbLd, contactPageLd } from '@/lib/jsonld';
+import { site } from '@/data/site';
+
+const locale = 'fr';
+---
+
+<Base
+  locale={locale}
+  title="Contactez-nous"
+  description={`Contactez DP Services Contact Center via ${site.email} ou ${site.phone} pour un devis ou plus d'informations.`}
+  canonicalPath="/fr/contact/"
+  alternates={{ nl: '/contact-ons/', fr: '/fr/contact/', es: '/es/contactenos/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Accueil', path: '/fr/' }, { name: 'Contact', path: '/fr/contact/' }]), contactPageLd('/fr/contact/')]}
+>
+  <ContactPage locale={locale} />
+</Base>

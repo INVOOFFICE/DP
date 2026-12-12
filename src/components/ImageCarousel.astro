@@ -1,0 +1,265 @@
+---
+interface CarouselImage {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: CarouselImage[];
+  labels: {
+    prev: string;
+    next: string;
+    pause: string;
+    play: string;
+    goto: string; // e.g. "Go to slide"
+  };
+  class?: string;
+}
+
+const { images, labels, class: className = '' } = Astro.props;
+const id = `carousel-${Math.random().toString(36).slice(2, 9)}`;
+---
+<div class:list={["relative", className]} data-carousel id={id}>
+  <div class="absolute -left-3 top-4 -bottom-4 right-8 rotate-[-2deg] rounded-[28px] bg-accent-500/90 sm:-left-4 sm:right-10" aria-hidden="true"></div>
+  <div class="relative rounded-[24px] border border-white/80 bg-brand-900/5 p-1.5 shadow-[0_20px_50px_-20px_rgba(17,45,78,0.45)]">
+    <div class="relative overflow-hidden rounded-[18px] bg-brand-100 aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5]" data-carousel-viewport>
+      {images.map((img, index) => (
+        <div
+          class="carousel-slide absolute inset-0"
+          data-carousel-slide
+          data-active={index === 0 ? 'true' : 'false'}
+          aria-hidden={index === 0 ? 'false' : 'true'}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            width="1536"
+            height="1024"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            class="h-full w-full object-cover"
+            draggable="false"
+          />
+        </div>
+      ))}
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-brand-950/35 to-transparent"></div>
+    </div>
+
+    <div class="absolute inset-x-0 bottom-5 z-10 flex items-center justify-between px-5">
+      <div class="flex items-center gap-2" aria-label={labels.goto}>
+        {images.map((_, index) => (
+          <button
+            type="button"
+            class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/45 transition-all duration-300 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900/20"
+            data-carousel-dot={index}
+            aria-label={`${labels.goto} ${index + 1}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+          >
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-900 shadow-md backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900/20"
+        data-carousel-toggle
+        aria-pressed="false"
+        data-label-pause={labels.pause}
+        data-label-play={labels.play}
+        aria-label={labels.pause}
+      >
+        <svg data-icon-pause xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+          <path d="M6.75 5.25a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-1.5 0V6a.75.75 0 0 1 .75-.75Zm9 0a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-1.5 0V6a.75.75 0 0 1 .75-.75Z" />
+        </svg>
+        <svg data-icon-play xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden h-5 w-5" aria-hidden="true">
+          <path d="M8.25 5.335a.75.75 0 0 1 1.147-.638l8.25 5.165a.75.75 0 0 1 0 1.276l-8.25 5.165a.75.75 0 0 1-1.147-.638V5.335Z" />
+        </svg>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="absolute left-4 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-brand-900 shadow-lg ring-1 ring-brand-900/5 transition hover:bg-white hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2"
+      data-carousel-prev
+      aria-label={labels.prev}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="absolute right-4 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-brand-900 shadow-lg ring-1 ring-brand-900/5 transition hover:bg-white hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2"
+      data-carousel-next
+      aria-label={labels.next}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  .carousel-slide {
+    opacity: 0;
+    transition: opacity 800ms ease;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .carousel-slide[data-active='true'] {
+    opacity: 1;
+    z-index: 1;
+    pointer-events: auto;
+  }
+  .carousel-slide img {
+    transform: scale(1);
+    transform-origin: center center;
+  }
+  .carousel-slide[data-active='true'] img {
+    transform: scale(1.045);
+    transition: transform 7000ms ease-out;
+  }
+  .carousel-dot[aria-current='true'] {
+    width: 1.5rem;
+    background-color: rgb(255 255 255 / 0.95);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-slide {
+      transition: none;
+    }
+    .carousel-slide[data-active='true'] img {
+      transform: scale(1);
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const init = (root) => {
+      if (!root || root.dataset.carouselReady === 'true') return;
+      root.dataset.carouselReady = 'true';
+      const slides = Array.from(root.querySelectorAll('[data-carousel-slide]'));
+      const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
+      const prev = root.querySelector('[data-carousel-prev]');
+      const next = root.querySelector('[data-carousel-next]');
+      const toggle = root.querySelector('[data-carousel-toggle]');
+      const viewport = root.querySelector('[data-carousel-viewport]');
+      if (slides.length === 0) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let timer = null;
+      let pausedByUser = false;
+      let hoverOrFocus = false;
+      let pointerDown = false;
+      let startX = 0;
+      let deltaX = 0;
+
+      const setActive = (nextIndex) => {
+        index = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.setAttribute('data-active', active ? 'true' : 'false');
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        dots.forEach((dot, i) => {
+          dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+      };
+
+      const stop = () => {
+        if (timer) { window.clearInterval(timer); timer = null; }
+      };
+
+      const shouldRun = () => !pausedByUser && !hoverOrFocus && !reduce.matches && !document.hidden;
+
+      const syncToggle = () => {
+        if (!toggle) return;
+        const playing = shouldRun();
+        toggle.setAttribute('aria-pressed', playing ? 'false' : 'true');
+        toggle.setAttribute('aria-label', playing ? (toggle.dataset.labelPause || 'Pause') : (toggle.dataset.labelPlay || 'Play'));
+        const iconPause = toggle.querySelector('[data-icon-pause]');
+        const iconPlay = toggle.querySelector('[data-icon-play]');
+        if (iconPause) iconPause.classList.toggle('hidden', !playing);
+        if (iconPlay) iconPlay.classList.toggle('hidden', playing);
+      };
+
+      const start = () => {
+        stop();
+        if (shouldRun()) {
+          timer = window.setInterval(() => {
+            setActive(index + 1);
+          }, 4000);
+        }
+        syncToggle();
+      };
+
+      const go = (nextIndex) => {
+        setActive(nextIndex);
+        start();
+      };
+
+      if (prev) prev.addEventListener('click', () => go(index - 1));
+      if (next) next.addEventListener('click', () => go(index + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          pausedByUser = !pausedByUser;
+          start();
+        });
+      }
+
+      root.addEventListener('mouseenter', () => { hoverOrFocus = true; start(); });
+      root.addEventListener('mouseleave', () => { hoverOrFocus = root.contains(document.activeElement); start(); });
+      root.addEventListener('focusin', () => { hoverOrFocus = true; start(); });
+      root.addEventListener('focusout', () => {
+        window.requestAnimationFrame(() => {
+          hoverOrFocus = root.contains(document.activeElement);
+          start();
+        });
+      });
+
+      const onPointerDown = (e) => {
+        if (e.pointerType === 'mouse') return;
+        pointerDown = true;
+        startX = e.clientX;
+        deltaX = 0;
+      };
+      const onPointerMove = (e) => {
+        if (!pointerDown) return;
+        deltaX = e.clientX - startX;
+      };
+      const onPointerUp = () => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) go(index + 1);
+          else go(index - 1);
+        }
+        deltaX = 0;
+      };
+      if (viewport) {
+        viewport.addEventListener('pointerdown', onPointerDown);
+        viewport.addEventListener('pointermove', onPointerMove);
+        viewport.addEventListener('pointerup', onPointerUp);
+        viewport.addEventListener('pointercancel', onPointerUp);
+        viewport.addEventListener('pointerleave', onPointerUp);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else start();
+      });
+
+      const onReduce = () => { start(); };
+      if (typeof reduce.addEventListener === 'function') reduce.addEventListener('change', onReduce);
+      else if (typeof reduce.addListener === 'function') reduce.addListener(onReduce);
+
+      setActive(0);
+      start();
+    };
+
+    document.querySelectorAll('[data-carousel]').forEach(init);
+  })();
+</script>

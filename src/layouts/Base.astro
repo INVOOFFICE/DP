@@ -1,0 +1,134 @@
+---
+import type { Locale } from '@/data/site';
+import { localeMeta } from '@/data/site';
+import Seo from '@/components/Seo.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/sora';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  canonicalPath?: string;
+  alternates?: Partial<Record<Locale, string | null>>;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  locale = 'nl',
+  canonicalPath,
+  alternates = {},
+  image,
+  type,
+  jsonLd,
+  noindex,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname === '' ? '/' : Astro.url.pathname;
+const currentPathNormalized = currentPath.endsWith('/') || currentPath === '/' ? currentPath : `${currentPath}/`;
+
+const languageLinks: Partial<Record<Locale, string | null>> = {};
+for (const l of ['nl', 'fr', 'es'] as Locale[]) {
+  const alt = alternates[l];
+  languageLinks[l] = l === locale ? currentPathNormalized : (alt ?? null);
+}
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f3550" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <Seo
+      title={title}
+      description={description}
+      locale={locale}
+      canonicalPath={canonicalPath}
+      alternates={alternates}
+      image={image}
+      type={type}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header locale={locale} currentPath={currentPathNormalized} languageLinks={languageLinks} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script is:inline>
+      (() => {
+        const hero = document.querySelector('[data-hero]');
+        const video = document.querySelector('[data-hero-video]');
+        const toggle = document.querySelector('[data-hero-video-toggle]');
+        if (!hero || !video || !toggle) return;
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const iconPause = toggle.querySelector('[data-icon-pause]');
+        const iconPlay = toggle.querySelector('[data-icon-play]');
+
+        const sync = () => {
+          const paused = video.paused || video.ended;
+          toggle.setAttribute('aria-pressed', String(!paused));
+          toggle.setAttribute('aria-label', paused ? (toggle.dataset.labelPlay || 'Play video') : (toggle.dataset.labelPause || 'Pause video'));
+          if (iconPause) iconPause.classList.toggle('hidden', paused);
+          if (iconPlay) iconPlay.classList.toggle('hidden', !paused);
+        };
+
+        const applyMotionPreference = () => {
+          if (reduce.matches) {
+            video.pause();
+            video.removeAttribute('autoplay');
+            video.classList.add('hidden');
+            toggle.classList.add('hidden');
+            return;
+          }
+          video.classList.remove('hidden');
+          toggle.classList.remove('hidden');
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              video.classList.add('hidden');
+              toggle.classList.add('hidden');
+            });
+          }
+        };
+
+        toggle.addEventListener('click', () => {
+          if (video.paused) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+          } else {
+            video.pause();
+          }
+          sync();
+        });
+
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        video.addEventListener('error', () => {
+          video.classList.add('hidden');
+          toggle.classList.add('hidden');
+        });
+
+        if (typeof reduce.addEventListener === 'function') reduce.addEventListener('change', applyMotionPreference);
+        else if (typeof reduce.addListener === 'function') reduce.addListener(applyMotionPreference);
+
+        applyMotionPreference();
+        sync();
+      })();
+    </script>
+  </body>
+</html>

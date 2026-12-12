@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { personnelPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+import team2 from '@/assets/photos/team-2.jpg';
+
+const heroImage = '/images/dp-003-notre-personnel.webp';
+const heroAlt = 'Meertalige medewerkers van DP Services in een moderne werkomgeving';
+
+const locale = 'nl';
+---
+
+<Base
+  locale={locale}
+  title={personnelPage.title.nl}
+  description={personnelPage.intro.nl}
+  canonicalPath="/onze-medewerkers/"
+  alternates={{ nl: '/onze-medewerkers/', fr: '/fr/notre-personnel/', es: '/es/nuestro-personal/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Over ons', path: '/over/' }, { name: 'Onze medewerkers', path: '/onze-medewerkers/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={personnelPage.heading.nl}
+    lead={personnelPage.lead.nl}
+    intro={personnelPage.intro.nl}
+    body={personnelPage.body.nl}
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    ctaTitle="Ben je klaar om verder te gaan?"
+  />
+</Base>

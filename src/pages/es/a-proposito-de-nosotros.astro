@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { aboutPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+import team1 from '@/assets/photos/team-1.jpg';
+const aboutImage = '/images/dp-002-a-propos.webp';
+const aboutAlt = 'Equipo profesional de DP Services en reunión';
+
+const locale = 'es';
+---
+
+<Base
+  locale={locale}
+  title={aboutPage.title.es}
+  description={aboutPage.intro.es}
+  canonicalPath="/es/a-proposito-de-nosotros/"
+  alternates={{ nl: '/over/', fr: '/fr/a-propos/', es: '/es/a-proposito-de-nosotros/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Inicio', path: '/es/' }, { name: 'Nosotros', path: '/es/a-proposito-de-nosotros/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={aboutPage.heading.es}
+    intro={aboutPage.intro.es}
+    body={aboutPage.body.es}
+    imageSrc={aboutImage}
+    imageAlt={aboutAlt}
+    ctaTitle="¿Está listo para avanzar?"
+  />
+</Base>

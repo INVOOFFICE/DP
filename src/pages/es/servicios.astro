@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import ServicesOverview from '@/components/ServicesOverview.astro';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+
+const locale = 'es';
+---
+
+<Base
+  locale={locale}
+  title="Servicios"
+  description="Descubra los servicios de DP Services Contact Center: recepción de llamadas, emisión de llamadas, servicio al cliente, mesa de ayuda y televentas."
+  canonicalPath="/es/servicios/"
+  alternates={{ nl: '/diensten/', fr: '/fr/services/', es: '/es/servicios/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Inicio', path: '/es/' }, { name: 'Servicios', path: '/es/servicios/' }])]}
+>
+  <ServicesOverview locale={locale} />
+</Base>

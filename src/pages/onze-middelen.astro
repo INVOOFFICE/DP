@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { resourcesPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+import callcenterFloor from '@/assets/photos/callcenter-floor.jpg';
+
+const heroImage = '/images/dp-005-nos-ressources.webp';
+const heroAlt = 'Moderne infrastructuur en werkplekken bij DP Services';
+
+const locale = 'nl';
+---
+
+<Base
+  locale={locale}
+  title={resourcesPage.title.nl}
+  description={resourcesPage.intro.nl}
+  canonicalPath="/onze-middelen/"
+  alternates={{ nl: '/onze-middelen/', fr: '/fr/notre-ressources/', es: '/es/nuestros-recursos/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Over ons', path: '/over/' }, { name: 'Onze middelen', path: '/onze-middelen/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={resourcesPage.heading.nl}
+    intro={resourcesPage.intro.nl}
+    body={resourcesPage.body.nl}
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    ctaTitle="Ben je klaar om verder te gaan?"
+  />
+</Base>

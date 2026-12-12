@@ -1,0 +1,17 @@
+# Local Cloudflare Pages dev vars (used by `wrangler pages dev`)
+# Copy to .dev.vars and fill in secrets. Never commit .dev.vars.
+
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Google Apps Script (Google Sheets contact recording)
+# NOTE: the real Web App URL is configured manually in Cloudflare Pages after deploy.
+# Use a placeholder here; never commit the production URL or secret.
+GAS_CONTACT_URL=https://script.google.com/macros/s/REPLACE_WITH_YOUR_GAS_WEB_APP_URL/exec
+GAS_CONTACT_SECRET=
+
+# Optional email notification (Resend)
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=info@dpservices.eu
+CONTACT_FROM_EMAIL=no-reply@dpservices.eu
+
+CONTACT_ALLOWED_ORIGIN=http://localhost:4321,http://127.0.0.1:4321,https://www.dpservices.eu

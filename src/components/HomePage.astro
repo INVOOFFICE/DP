@@ -1,0 +1,260 @@
+---
+import type { Locale } from '@/data/site';
+import { t } from '@/i18n/ui';
+import { categoryLabels, getServicesByCategory } from '@/data/services';
+import { homeUsps, values, whyChooseUs } from '@/data/pages';
+import { blogPosts } from '@/data/blog';
+import Icon from './Icon.astro';
+import ClientLogos from './ClientLogos.astro';
+import Faq from './Faq.astro';
+import Cta from './Cta.astro';
+import ImageCarousel from './ImageCarousel.astro';
+import ServiceCard from './ServiceCard.astro';
+import { Image } from 'astro:assets';
+import heroOffice from '@/assets/photos/hero-office.jpg';
+import blogKlantenservice from '@/assets/blog/klantenservice.webp';
+import blogPersoneelstekort from '@/assets/blog/personeelstekort.jpg';
+import blogMarokko from '@/assets/blog/marokko.webp';
+import blogTanger from '@/assets/blog/tanger.webp';
+import blogBlije from '@/assets/blog/blije-medewerkers.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const p = (href: string) => (locale === 'nl' ? href : `/${locale}${href}`);
+const contactHref = locale === 'nl' ? '/contact-ons/' : locale === 'fr' ? '/fr/contact/' : '/es/contactenos/';
+
+const blogImages: Record<string, ImageMetadata> = {
+  klantenservice: blogKlantenservice,
+  personeelstekort: blogPersoneelstekort,
+  marokko: blogMarokko,
+  tanger: blogTanger,
+  'blije-medewerkers': blogBlije,
+};
+
+const categories = ['inbound', 'outbound', 'other'] as const;
+
+const stats = [
+  { value: '15+', label: locale === 'nl' ? 'jaar ervaring' : locale === 'fr' ? 'ans d’expérience' : 'años de experiencia' },
+  { value: '8+', label: locale === 'nl' ? 'talen' : locale === 'fr' ? 'langues' : 'idiomas' },
+  { value: '30–50%', label: locale === 'nl' ? 'kostenreductie' : locale === 'fr' ? 'réduction des coûts' : 'reducción de costes' },
+  { value: '24/7', label: locale === 'nl' ? 'bereikbaar' : locale === 'fr' ? 'disponible' : 'disponible' },
+];
+---
+
+<!-- Hero -->
+<section class="relative overflow-hidden bg-brand-950" data-hero>
+  <div class="absolute inset-0">
+    <Image src={heroOffice} alt="" priority={true} class="h-full w-full object-cover" widths={[640, 1024, 1600, 2400]} sizes="100vw" />
+    <video
+      data-hero-video
+      class="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster={heroOffice.src}
+      aria-hidden="true"
+    >
+      <source src="/assets/videos/hero-rotterdam.mp4" type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/80 to-brand-900/40"></div>
+  </div>
+  <div class="container-page relative py-24 sm:py-28 lg:py-36">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
+        <Icon name="map-pin" class="h-4 w-4 text-accent-400" />
+        {t(locale, 'home.hero.badge')}
+      </span>
+      <h1 class="mt-6 font-display text-4xl font-semibold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+        {t(locale, 'home.hero.title1')}
+        <br />
+        <span class="text-accent-400">{t(locale, 'home.hero.title2')}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">{t(locale, 'home.hero.subtitle')}</p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href={p(locale === 'nl' ? '/diensten/' : locale === 'fr' ? '/services/' : '/servicios/')} class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-6 py-3.5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-accent-600">
+          {t(locale, 'cta.services')}
+          <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+        <a href={contactHref} class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-base font-semibold text-white backdrop-blur transition-colors hover:bg-white/10">
+          {t(locale, 'cta.quote')}
+        </a>
+      </div>
+    </div>
+    <button
+      type="button"
+      data-hero-video-toggle
+      class="absolute bottom-6 right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-brand-950/35 text-white backdrop-blur transition-colors hover:bg-brand-950/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 motion-reduce:hidden"
+      aria-label={locale === 'nl' ? 'Pauzeer achtergrondvideo' : locale === 'fr' ? 'Mettre la vidéo en pause' : 'Pausar video de fondo'}
+      aria-pressed="false"
+      data-label-pause={locale === 'nl' ? 'Pauzeer achtergrondvideo' : locale === 'fr' ? 'Mettre la vidéo en pause' : 'Pausar video de fondo'}
+      data-label-play={locale === 'nl' ? 'Speel achtergrondvideo af' : locale === 'fr' ? 'Lire la vidéo' : 'Reproducir video de fondo'}
+    >
+      <svg data-icon-pause xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+        <path d="M6.75 5.25a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-1.5 0V6a.75.75 0 0 1 .75-.75Zm9 0a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-1.5 0V6a.75.75 0 0 1 .75-.75Z" />
+      </svg>
+      <svg data-icon-play xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden h-5 w-5" aria-hidden="true">
+        <path d="M8.25 5.335a.75.75 0 0 1 1.147-.638l8.25 5.165a.75.75 0 0 1 0 1.276l-8.25 5.165a.75.75 0 0 1-1.147-.638V5.335Z" />
+      </svg>
+    </button>
+  </div>
+  <div class="relative border-t border-white/10 bg-white/5 backdrop-blur">
+    <div class="container-page grid grid-cols-2 gap-6 py-7 sm:grid-cols-4">
+      {stats.map((s) => (
+        <div>
+          <p class="font-display text-3xl font-semibold text-white">{s.value}</p>
+          <p class="mt-1 text-sm text-brand-200">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- USP cards -->
+<section class="bg-white">
+  <div class="container-page grid gap-6 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
+    {homeUsps.map((usp) => (
+      <div class="rounded-2xl border border-brand-100 bg-brand-50/50 p-7">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white text-brand-700 shadow-sm">
+          <Icon name={usp.icon} class="h-6 w-6" />
+        </span>
+        <h3 class="mt-5 text-lg font-semibold text-brand-900">{usp.title[locale]}</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-slate-body">{usp.text[locale]}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- Why choose us -->
+<section class="bg-brand-50/50">
+  <div class="container-page grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
+    <div>
+      <h2 class="font-display text-3xl font-semibold text-brand-900 sm:text-4xl">{whyChooseUs.title[locale]}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-slate-body">{whyChooseUs.body[locale][0]}</p>
+      <ul class="mt-8 space-y-4">
+        {whyChooseUs.bullets[locale].map((b) => (
+          <li class="flex items-start gap-3">
+            <Icon name="check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-accent-500" />
+            <span class="text-[15px] leading-relaxed text-ink">{b}</span>
+          </li>
+        ))}
+      </ul>
+      <a href={contactHref} class="mt-9 inline-flex items-center gap-2 rounded-xl bg-brand-900 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-800">
+        {t(locale, 'cta.contact')}
+        <Icon name="arrow-right" class="h-5 w-5" />
+      </a>
+    </div>
+    <div class="w-full max-w-[34rem] justify-self-center lg:justify-self-end">
+      <ImageCarousel
+        images={[
+          { src: '/images/dp-023-formation.webp', alt: locale === 'nl' ? 'Training en coaching van callcenter medewerkers' : locale === 'fr' ? 'Formation et coaching des collaborateurs du centre de contact' : 'Formación y acompañamiento de los agentes del centro de contacto' },
+          { src: '/images/dp-025-relation-client-multilingue.webp', alt: locale === 'nl' ? 'Meertalige klantenservice bij DP Services' : locale === 'fr' ? 'Relation client multilingue chez DP Services' : 'Atención al cliente multilingüe en DP Services' },
+          { src: '/images/dp-026-travail-equipe.webp', alt: locale === 'nl' ? 'Teamsamenwerking binnen DP Services' : locale === 'fr' ? "Travail d'équipe chez DP Services" : 'Trabajo en equipo en DP Services' },
+          { src: '/images/dp-030-continuite-operationnelle.webp', alt: locale === 'nl' ? 'Operationele continuïteit in het callcenter van DP Services' : locale === 'fr' ? 'Continuité opérationnelle au centre de contact DP Services' : 'Continuidad operativa en el centro de contacto de DP Services' },
+        ]}
+        labels={{
+          prev: locale === 'nl' ? 'Vorige foto' : locale === 'fr' ? 'Photo précédente' : 'Foto anterior',
+          next: locale === 'nl' ? 'Volgende foto' : locale === 'fr' ? 'Photo suivante' : 'Foto siguiente',
+          pause: locale === 'nl' ? 'Pauzeer diavoorstelling' : locale === 'fr' ? 'Mettre le diaporama en pause' : 'Pausar la presentación',
+          play: locale === 'nl' ? 'Speel diavoorstelling af' : locale === 'fr' ? 'Lancer le diaporama' : 'Reproducir la presentación',
+          goto: locale === 'nl' ? 'Ga naar foto' : locale === 'fr' ? 'Aller à la photo' : 'Ir a la foto',
+        }}
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="bg-white">
+  <div class="container-page py-16 lg:py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-semibold text-brand-900 sm:text-4xl">{t(locale, 'nav.services')}</h2>
+      <p class="mt-4 text-lg text-slate-body">{locale === 'nl' ? 'Onze dienstverlening is gericht op het optimaliseren van uw klantcontact, opgedeeld in inbound, outbound en overige diensten.' : locale === 'fr' ? 'Nos services sont axés sur l’optimisation de votre contact client : réception d’appel, émission d’appel et autres services.' : 'Nuestros servicios se centran en optimizar su contacto con el cliente: recepción de llamadas, emisión de llamadas y otros servicios.'}</p>
+    </div>
+    <div class="mt-14 space-y-16">
+      {categories.map((cat) => {
+        const items = getServicesByCategory(cat);
+        return (
+          <div>
+            <div class="mb-6 flex flex-wrap items-center gap-3 sm:flex-nowrap">
+              <h3 class="min-w-0 max-w-full font-display text-2xl font-semibold text-brand-900">{categoryLabels[locale][cat]}</h3>
+              <span class="hidden h-px min-w-0 flex-1 bg-brand-100 sm:block"></span>
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((s) => <ServiceCard service={s} locale={locale} />)}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="bg-brand-900">
+  <div class="container-page py-16 lg:py-24">
+    <h2 class="text-center font-display text-3xl font-semibold text-white sm:text-4xl">{locale === 'nl' ? 'Onze waarden' : locale === 'fr' ? 'Nos valeurs' : 'Nuestros valores'}</h2>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {values.map((v) => (
+        <div class="flex items-start gap-4">
+          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent-400">
+            <Icon name={v.icon} class="h-5 w-5" />
+          </span>
+          <div>
+            <h3 class="text-lg font-semibold text-white">{v.title[locale]}</h3>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-brand-200">{v.text[locale]}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="bg-white">
+  <div class="container-page py-16 lg:py-20">
+    <ClientLogos title={locale === 'nl' ? 'Onze tevreden klanten' : locale === 'fr' ? 'Nos clients satisfaits' : 'Nuestros clientes satisfechos'} />
+  </div>
+</section>
+
+<!-- FAQ (Dutch only — translated answers are not available in source) -->
+{locale === 'nl' && (
+  <section class="bg-brand-50/50">
+    <div class="container-page py-16 lg:py-24">
+      <Faq title="Veelgestelde vragen" />
+    </div>
+  </section>
+)}
+
+<!-- CTA -->
+<Cta locale={locale} title={locale === 'nl' ? 'Ben je klaar om verder te gaan?' : locale === 'fr' ? 'Êtes-vous prêt à avancer ?' : '¿Está listo para avanzar?'} />
+
+<!-- News -->
+<section class="bg-white">
+  <div class="container-page py-16 lg:py-24">
+    <h2 class="mb-10 text-center font-display text-3xl font-semibold text-brand-900 sm:text-4xl">{locale === 'nl' ? 'Nieuws' : locale === 'fr' ? 'Actualités' : 'Actualidad'}</h2>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {blogPosts.slice(0, 3).map((post) => (
+        <a href={`/${post.slug}/`} class="group flex flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-card-lg)]">
+          <div class="aspect-[12/5] overflow-hidden">
+            {blogImages[post.image] && (
+              <Image src={blogImages[post.image]} alt="" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" widths={[400, 800]} sizes="(min-width: 1024px) 380px, 100vw" />
+            )}
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="text-xs font-medium uppercase tracking-wide text-brand-400">{post.date}</p>
+            <h3 class="mt-2 flex-1 font-display text-lg font-semibold leading-snug text-brand-900 group-hover:text-accent-600">{post.title}</h3>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600">
+              {t(locale, 'cta.readMore')}
+              <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

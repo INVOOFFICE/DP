@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { approachPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+
+const heroImage = '/images/dp-004-notre-approche.webp';
+const heroAlt = 'El equipo de DP Services define el enfoque de atención al cliente';
+
+const locale = 'es';
+---
+
+<Base
+  locale={locale}
+  title={approachPage.title.es}
+  description={approachPage.intro.es}
+  canonicalPath="/es/nuestro-enfoque/"
+  alternates={{ nl: '/onze-aanpak/', fr: '/fr/notre-approche/', es: '/es/nuestro-enfoque/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Inicio', path: '/es/' }, { name: 'Nosotros', path: '/es/a-proposito-de-nosotros/' }, { name: 'Nuestro enfoque', path: '/es/nuestro-enfoque/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={approachPage.heading.es}
+    intro={approachPage.intro.es}
+    body={approachPage.body.es}
+    phases={approachPage.phases.map((p) => ({ heading: p.heading.es, body: p.body.es }))}
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    ctaTitle="¿Está listo para avanzar?"
+  />
+</Base>

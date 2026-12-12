@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { resourcesPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+import callcenterFloor from '@/assets/photos/callcenter-floor.jpg';
+
+const heroImage = '/images/dp-005-nos-ressources.webp';
+const heroAlt = 'Infraestructura moderna y puestos de trabajo en DP Services';
+
+const locale = 'es';
+---
+
+<Base
+  locale={locale}
+  title={resourcesPage.title.es}
+  description={resourcesPage.intro.es}
+  canonicalPath="/es/nuestros-recursos/"
+  alternates={{ nl: '/onze-middelen/', fr: '/fr/notre-ressources/', es: '/es/nuestros-recursos/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Inicio', path: '/es/' }, { name: 'Nosotros', path: '/es/a-proposito-de-nosotros/' }, { name: 'Nuestros recursos', path: '/es/nuestros-recursos/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={resourcesPage.heading.es}
+    intro={resourcesPage.intro.es}
+    body={resourcesPage.body.es}
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    ctaTitle="¿Está listo para avanzar?"
+  />
+</Base>

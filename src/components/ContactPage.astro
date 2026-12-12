@@ -1,0 +1,80 @@
+---
+import type { Locale } from '@/data/site';
+import { site } from '@/data/site';
+import { t } from '@/i18n/ui';
+import Icon from './Icon.astro';
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const title: Record<Locale, string> = {
+  nl: 'Neem contact op',
+  fr: 'Contactez-nous',
+  es: 'Contacto',
+};
+const subtitle: Record<Locale, string> = {
+  nl: 'Heeft u een vraag of wilt u een offerte aanvragen? Neem vrijblijvend contact met ons op.',
+  fr: 'Une question ou une demande de devis ? Contactez-nous sans engagement.',
+  es: '¿Tiene una pregunta o desea solicitar un presupuesto? Póngase en contacto sin compromiso.',
+};
+const heroAlt: Record<Locale, string> = {
+  nl: 'Vriendelijke DP Services medewerker klaar om uw vraag te beantwoorden',
+  fr: 'Collaboratrice DP Services prête à répondre à votre demande',
+  es: 'Colaboradora de DP Services lista para atender su consulta',
+};
+---
+
+<section class="overflow-hidden border-b border-brand-100 bg-brand-50/50">
+  <div class="container-page grid gap-10 py-14 lg:grid-cols-[1fr_420px] lg:items-center lg:py-16">
+    <div>
+      <h1 class="font-display text-3xl font-semibold text-brand-900 sm:text-4xl">{title[locale]}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-body">{subtitle[locale]}</p>
+    </div>
+    <div class="relative">
+      <div class="absolute -inset-3 -z-0 rounded-3xl bg-brand-100/70"></div>
+      <img src="/images/dp-024-contact.webp" alt={heroAlt[locale]} loading="eager" fetchpriority="high" decoding="async" width="1536" height="1024" class="relative aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-card-lg)]" />
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="container-page py-14 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1fr_360px]">
+      <div>
+        <ContactForm locale={locale} />
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-2xl border border-brand-100 bg-brand-50/50 p-7">
+          <h2 class="flex items-center gap-2.5 text-lg font-semibold text-brand-900">
+            <Icon name="mail" class="h-5 w-5 text-accent-500" />
+            {t(locale, 'footer.email')}
+          </h2>
+          <a href={`mailto:${site.email}`} class="mt-3 block text-[15px] text-brand-700 hover:text-accent-600">{site.email}</a>
+        </div>
+        <div class="rounded-2xl border border-brand-100 bg-brand-50/50 p-7">
+          <h2 class="flex items-center gap-2.5 text-lg font-semibold text-brand-900">
+            <Icon name="phone" class="h-5 w-5 text-accent-500" />
+            {t(locale, 'footer.phone')}
+          </h2>
+          <a href={site.phoneHref} class="mt-3 block text-[15px] text-brand-700 hover:text-accent-600">{site.phone}</a>
+        </div>
+        <div class="rounded-2xl border border-brand-100 bg-brand-50/50 p-7">
+          <h2 class="flex items-center gap-2.5 text-lg font-semibold text-brand-900">
+            <Icon name="map-pin" class="h-5 w-5 text-accent-500" />
+            {t(locale, 'footer.address')}
+          </h2>
+          <p class="mt-3 text-[15px] leading-relaxed text-brand-700">{site.address}</p>
+          <a href={site.addressLink} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 hover:text-accent-700">
+            Google Maps
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+import type { Locale } from '@/data/site';
+import Cta from './Cta.astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  intro: string;
+  lead?: string;
+  body?: string[];
+  blocks?: { heading: string; body: string }[];
+  phases?: { heading: string; body: string }[];
+  image?: ImageMetadata;
+  imageSrc?: string;
+  imageAlt?: string;
+  ctaTitle: string;
+}
+
+const { locale, title, intro, lead, body = [], blocks = [], phases = [], image, imageSrc, imageAlt = '', ctaTitle } = Astro.props;
+const heroImageSrc = imageSrc;
+const heroImageAlt = imageAlt || title;
+---
+
+<section class="overflow-hidden border-b border-brand-100 bg-brand-50/50">
+  <div class:list={['container-page grid gap-10 py-14 lg:items-center lg:py-16', heroImageSrc ? 'lg:grid-cols-[1fr_420px]' : '']}>
+    <div>
+      <h1 class="max-w-3xl font-display text-3xl font-semibold text-brand-900 sm:text-4xl">{title}</h1>
+      {lead && <p class="mt-4 max-w-2xl text-lg font-medium text-brand-700">{lead}</p>}
+    </div>
+    {heroImageSrc && (
+      <div class="relative">
+        <div class="absolute -inset-3 -z-0 rounded-3xl bg-brand-100/70"></div>
+        <img src={heroImageSrc} alt={heroImageAlt} loading="eager" fetchpriority="high" decoding="async" width="1536" height="1024" class="relative aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-card-lg)]" />
+      </div>
+    )}
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="container-page py-14 lg:py-20">
+    <div class:list={['grid gap-12', image ? 'lg:grid-cols-[1fr_360px]' : 'max-w-3xl']}>
+      <div class="prose-service">
+        {intro && <p class="text-lg">{intro}</p>}
+        {body.map((p) => <p>{p}</p>)}
+
+        {phases.length > 0 && (
+          <div class="mt-10 space-y-6">
+            {phases.map((phase, i) => (
+              <div class="relative rounded-2xl border border-brand-100 bg-brand-50/50 p-7 pl-16">
+                <span class="absolute left-5 top-6 flex h-8 w-8 items-center justify-center rounded-full bg-accent-500 font-display text-sm font-semibold text-white">{i + 1}</span>
+                <h2 class="!mt-0 text-lg">{phase.heading}</h2>
+                <p>{phase.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {blocks.length > 0 && (
+          <div class="mt-8">
+            {blocks.map((b) => (
+              <div>
+                <h2>{b.heading}</h2>
+                <p>{b.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {image && (
+        <aside class="lg:sticky lg:top-24 lg:self-start">
+          <Image src={image} alt="" class="w-full rounded-2xl object-cover" widths={[400, 720]} sizes="(min-width: 1024px) 360px, 100vw" />
+        </aside>
+      )}
+    </div>
+  </div>
+</section>
+
+<Cta locale={locale} title={ctaTitle} />

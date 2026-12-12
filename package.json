@@ -1,0 +1,32 @@
+{
+    "name":  "dpservices-site",
+    "type":  "module",
+    "version":  "2.0.0",
+    "private":  true,
+    "description":  "DP Services Contact Center - corporate website (multilingual NL/FR/ES), static site built with Astro.",
+    "scripts":  {
+                    "dev":  "astro dev",
+                    "build":  "astro build",
+                    "preview":  "astro preview",
+                    "check":  "astro check",
+                    "check:watch":  "astro check --watch",
+                    "astro":  "astro",
+                    "test":  "playwright test",
+                    "test:e2e":  "playwright test"
+                },
+    "dependencies":  {
+                         "@astrojs/sitemap":  "^3.7.8",
+                         "@fontsource-variable/inter":  "^5.3.1",
+                         "@fontsource-variable/sora":  "^5.3.1",
+                         "@lucide/astro":  "^1.90.0",
+                         "astro":  "^7.5.1",
+                         "sharp":  "^0.35.6"
+                     },
+    "devDependencies":  {
+                            "@astrojs/check":  "^0.9.12",
+                            "@playwright/test":  "^1.49.1",
+                            "@tailwindcss/vite":  "^4.3.5",
+                            "tailwindcss":  "^4.3.5",
+                            "typescript":  "^5.9.3"
+                        }
+}

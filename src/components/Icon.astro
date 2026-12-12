@@ -1,0 +1,94 @@
+---
+import {
+  PhoneIncoming,
+  PhoneOutgoing,
+  Headphones,
+  LifeBuoy,
+  TrendingUp,
+  Target,
+  CalendarCheck,
+  Funnel,
+  ClipboardList,
+  HeartHandshake,
+  Layers,
+  MessagesSquare,
+  Database,
+  Briefcase,
+  Banknote,
+  Sparkles,
+  Languages,
+  Award,
+  Network,
+  ShieldCheck,
+  Clock,
+  Handshake,
+  BadgeCheck,
+  Gauge,
+  Menu,
+  X,
+  Phone,
+  Mail,
+  MapPin,
+  Globe,
+  ChevronDown,
+  ChevronRight,
+  ArrowRight,
+  ArrowUp,
+  Send,
+  Check,
+  CircleCheck,
+} from '@lucide/astro';
+
+interface Props {
+  name: string;
+  class?: string;
+  size?: number;
+  'stroke-width'?: number;
+}
+
+const { name, ...rest } = Astro.props;
+
+const icons = {
+  'phone-incoming': PhoneIncoming,
+  'phone-outgoing': PhoneOutgoing,
+  headphones: Headphones,
+  'life-buoy': LifeBuoy,
+  'trending-up': TrendingUp,
+  target: Target,
+  'calendar-check': CalendarCheck,
+  filter: Funnel,
+  'clipboard-list': ClipboardList,
+  'heart-handshake': HeartHandshake,
+  layers: Layers,
+  'messages-square': MessagesSquare,
+  database: Database,
+  briefcase: Briefcase,
+  banknote: Banknote,
+  sparkles: Sparkles,
+  languages: Languages,
+  award: Award,
+  network: Network,
+  'shield-check': ShieldCheck,
+  clock: Clock,
+  handshake: Handshake,
+  'badge-check': BadgeCheck,
+  gauge: Gauge,
+  menu: Menu,
+  x: X,
+  phone: Phone,
+  mail: Mail,
+  'map-pin': MapPin,
+  globe: Globe,
+  'chevron-down': ChevronDown,
+  'chevron-right': ChevronRight,
+  'arrow-right': ArrowRight,
+  'arrow-up': ArrowUp,
+  send: Send,
+  check: Check,
+  'check-circle': CircleCheck,
+};
+
+const IconComponent = icons[name as keyof typeof icons] as typeof icons[keyof typeof icons] | undefined;
+---
+
+{IconComponent && <IconComponent {...rest} />}

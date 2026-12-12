@@ -1,0 +1,40 @@
+---
+import kpn from '@/assets/clients/kpn.png';
+import proximus from '@/assets/clients/proximus.png';
+import totalenergies from '@/assets/clients/totalenergies.png';
+import vodafone from '@/assets/clients/vodafone.png';
+import essent from '@/assets/clients/essent.png';
+import citroen from '@/assets/clients/citroen.png';
+import eneco from '@/assets/clients/eneco.png';
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+
+const logos = [
+  { name: 'KPN', img: kpn },
+  { name: 'Proximus', img: proximus },
+  { name: 'TotalEnergies', img: totalenergies },
+  { name: 'Vodafone', img: vodafone },
+  { name: 'Essent', img: essent },
+  { name: 'Citroën', img: citroen },
+  { name: 'Eneco', img: eneco },
+];
+---
+
+{
+  title && (
+    <h2 class="mb-8 text-center font-display text-2xl font-semibold text-brand-900 sm:text-3xl">{title}</h2>
+  )
+}
+<div class="grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+  {
+    logos.map((logo) => (
+      <div class="flex items-center justify-center opacity-70 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0">
+        <img src={logo.img.src} alt={logo.name} loading="lazy" width={160} height={80} class="max-h-12 w-auto object-contain" />
+      </div>
+    ))
+  }
+</div>

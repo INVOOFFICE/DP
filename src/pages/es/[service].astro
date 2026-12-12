@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '@/layouts/Base.astro';
+import ServicePage from '@/components/ServicePage.astro';
+import { services, getServiceBySlug, serviceAlternates } from '@/data/services';
+import { organizationLd, breadcrumbLd, serviceLd } from '@/lib/jsonld';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return services.map((s) => ({
+    params: { service: s.lang.es.slug },
+  }));
+};
+
+const { service } = Astro.params;
+const svc = getServiceBySlug('es', service ?? '');
+if (!svc) return Astro.redirect('/es/404');
+
+const c = svc.lang.es;
+const alternates = serviceAlternates(svc);
+---
+
+<Base
+  locale="es"
+  title={c.title}
+  description={c.short}
+  canonicalPath={`/es/${c.slug}/`}
+  alternates={alternates}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Inicio', path: '/es/' }, { name: 'Servicios', path: '/es/servicios/' }, { name: c.title, path: `/es/${c.slug}/` }]), serviceLd({ name: c.title, description: c.short, path: `/es/${c.slug}/`, locale: 'es' })]}
+>
+  <ServicePage service={svc} locale="es" />
+</Base>

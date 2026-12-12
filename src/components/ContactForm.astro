@@ -1,0 +1,263 @@
+---
+import type { Locale } from '@/data/site';
+import { t } from '@/i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+
+const subjects = [
+  { value: 'offerte', label: t(locale, 'form.subject.1') },
+  { value: 'sollicitatie', label: t(locale, 'form.subject.2') },
+  { value: 'overig', label: t(locale, 'form.subject.3') },
+];
+
+const strings = {
+  send: t(locale, 'form.send'),
+  sending: t(locale, 'form.sending'),
+  success: t(locale, 'form.success.title'),
+  errorGeneric: t(locale, 'form.error.generic'),
+  errorInvalid: t(locale, 'form.error.invalid'),
+  errorSpam: t(locale, 'form.error.spam'),
+  errorConfig: t(locale, 'form.error.config'),
+  errorTimeout: t(locale, 'form.error.timeout'),
+};
+
+const inputClass =
+  'w-full rounded-xl border border-brand-200 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-brand-300 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20';
+---
+
+<form id="contact-form" class="space-y-5" novalidate data-locale={locale}>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="mb-1.5 block text-sm font-medium text-brand-900">
+        {t(locale, 'form.name')} <span class="text-accent-500">*</span>
+      </label>
+      <input id="name" name="name" type="text" required autocomplete="name" placeholder="-" class={inputClass} />
+    </div>
+    <div>
+      <label for="phone" class="mb-1.5 block text-sm font-medium text-brand-900">
+        {t(locale, 'form.phone')} <span class="text-accent-500">*</span>
+      </label>
+      <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+00 000 000 000" class={inputClass} />
+    </div>
+  </div>
+
+  <div>
+    <label for="email" class="mb-1.5 block text-sm font-medium text-brand-900">
+      {t(locale, 'form.email')} <span class="text-accent-500">*</span>
+    </label>
+    <input id="email" name="email" type="email" required autocomplete="email" placeholder="naam@bedrijf.nl" class={inputClass} />
+  </div>
+
+  <div>
+    <label for="subject" class="mb-1.5 block text-sm font-medium text-brand-900">{t(locale, 'form.subject')}</label>
+    <select id="subject" name="subject" class={inputClass}>
+      {subjects.map((s) => <option value={s.value}>{s.label}</option>)}
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="mb-1.5 block text-sm font-medium text-brand-900">
+      {t(locale, 'form.message')} <span class="text-accent-500">*</span>
+    </label>
+    <textarea id="message" name="message" rows="5" required placeholder="-" class={inputClass}></textarea>
+  </div>
+
+  <!-- Honeypot (hidden) -->
+  <div class="hidden" aria-hidden="true">
+    <label for="website">Website</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {
+    siteKey && (
+      <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-size="normal"></div>
+    )
+  }
+
+  <p class="text-xs leading-relaxed text-brand-400">{t(locale, 'form.privacy')}</p>
+
+  <div id="form-status" role="status" aria-live="polite" class="hidden"></div>
+
+  <button id="submit-btn" type="submit" class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-7 py-3.5 text-base font-semibold text-white shadow-sm transition-colors hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-60">
+    <svg data-spinner class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+    </svg>
+    <span data-send-icon class="inline-flex"><Icon name="send" class="h-5 w-5" /></span>
+    <span data-submit-label>{strings.send}</span>
+  </button>
+</form>
+
+<script define:vars={{ strings }}>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitLabel = document.querySelector('[data-submit-label]');
+  const spinner = document.querySelector('[data-spinner]');
+  const sendIcon = document.querySelector('[data-send-icon]');
+
+  const sendLabel = strings.send;
+  const sendingLabel = strings.sending;
+  let inflight = false;
+  let activeRequestId = null;
+
+  function makeRequestId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    // Fallback (RFC4122 v4-like) for older browsers.
+    const bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  function setBusy(busy) {
+    if (submitBtn) submitBtn.disabled = busy;
+    if (submitLabel) submitLabel.textContent = busy ? sendingLabel : sendLabel;
+    if (spinner) spinner.classList.toggle('hidden', !busy);
+    if (sendIcon) sendIcon.classList.toggle('hidden', busy);
+    if (form) form.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+
+  function setStatus(type, message) {
+    if (!status) return;
+    status.className = `mt-2 rounded-xl px-4 py-3 text-sm font-medium ${
+      type === 'success'
+        ? 'border border-green-200 bg-green-50 text-green-700'
+        : 'border border-red-200 bg-red-50 text-red-700'
+    }`;
+    status.textContent = message;
+  }
+
+  function clearStatus() {
+    if (!status) return;
+    status.className = 'hidden';
+    status.textContent = '';
+  }
+
+  function errorMessageFor(result, resStatus) {
+    const code = result && typeof result.error === 'string' ? result.error : '';
+    if (code === 'turnstile_failed' || code === 'turnstile_required') return strings.errorSpam;
+    if (code === 'server_not_configured') return strings.errorConfig;
+    if (code === 'gas_timeout') return strings.errorTimeout;
+    if (code === 'invalid_request' || code === 'invalid_name' || code === 'invalid_email' || code === 'invalid_message' || code === 'invalid_language' || code === 'invalid_request_id') return strings.errorInvalid;
+    if (code === 'rate_limited') return strings.errorGeneric;
+    if (resStatus >= 500) return strings.errorConfig;
+    return strings.errorGeneric;
+  }
+
+  if (form) {
+    const widget = document.querySelector('.cf-turnstile');
+    if (widget && !window.turnstile) {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      s.async = true;
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !submitBtn || !submitLabel || inflight) return;
+
+    const data = new FormData(form);
+    const honeypot = String(data.get('website') ?? '').trim();
+    if (honeypot) return; // silent drop
+
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    const company = String(data.get('company') ?? '').trim();
+    const phone = String(data.get('phone') ?? '').trim();
+    const subject = String(data.get('subject') ?? '').trim();
+    const language = String(form.getAttribute('data-locale') || 'nl').toLowerCase();
+    const source = window.location.pathname || '/';
+
+    if (!name || !email || !message) {
+      setStatus('error', strings.errorInvalid);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('error', strings.errorInvalid);
+      return;
+    }
+
+    const turnstile = window.turnstile;
+    let token = '';
+    if (document.querySelector('.cf-turnstile') && turnstile) {
+      token = turnstile.getResponse() ?? '';
+      if (!token) {
+        setStatus('error', strings.errorSpam);
+        return;
+      }
+    }
+
+    // Reuse requestId for retries of the same submission attempt (prevents duplicates).
+    if (!activeRequestId) activeRequestId = makeRequestId();
+    const requestId = activeRequestId;
+
+    inflight = true;
+    setBusy(true);
+    clearStatus();
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestId,
+          name,
+          company,
+          email,
+          phone,
+          subject,
+          message,
+          language,
+          source,
+          website: honeypot,
+          'cf-turnstile-response': token,
+        }),
+        signal: controller.signal,
+      });
+
+      const result = await res.json().catch(() => ({}));
+      const ok = res.ok && result && result.ok === true && result.id === requestId;
+
+      if (ok) {
+        form.reset();
+        activeRequestId = null;
+        if (window.turnstile) window.turnstile.reset();
+        setStatus('success', strings.success);
+      } else {
+        // Keep user input. Allow retry with same requestId.
+        if (window.turnstile) window.turnstile.reset();
+        setStatus('error', errorMessageFor(result, res.status));
+      }
+    } catch (err) {
+      if (window.turnstile) window.turnstile.reset();
+      const isAbort = err && typeof err === 'object' && 'name' in err && err.name === 'AbortError';
+      setStatus('error', isAbort ? strings.errorTimeout : strings.errorGeneric);
+    } finally {
+      clearTimeout(timeout);
+      inflight = false;
+      setBusy(false);
+    }
+  });
+</script>

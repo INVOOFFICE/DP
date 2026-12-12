@@ -1,0 +1,31 @@
+---
+import type { Service } from '@/data/services';
+import type { Locale } from '@/data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  service: Service;
+  locale: Locale;
+}
+
+const { service, locale } = Astro.props;
+const content = service.lang[locale];
+const href = locale === 'nl' ? `/${content.slug}/` : `/${locale}/${content.slug}/`;
+---
+
+<a href={href} class="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[var(--shadow-card-lg)]">
+  <div class="relative aspect-[16/10] overflow-hidden bg-brand-100">
+    <img src={service.image} alt={content.title} loading="lazy" decoding="async" width="1536" height="1024" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/35 via-transparent to-transparent"></div>
+    <span class="absolute left-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 text-brand-700 shadow-sm backdrop-blur transition-colors group-hover:bg-accent-500 group-hover:text-white">
+      <Icon name={service.icon} class="h-5 w-5" />
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-7">
+    <h3 class="text-lg font-semibold text-brand-900">{content.title}</h3>
+    <p class="mt-2 flex-1 text-[15px] leading-relaxed text-slate-body">{content.short}</p>
+    <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600">
+      <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    </span>
+  </div>
+</a>

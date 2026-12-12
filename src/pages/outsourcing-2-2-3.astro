@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { outsourcingPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+
+const heroImage = '/images/dp-006-externalisation.webp';
+const heroAlt = 'Externalisatie van klantcontact met DP Services';
+
+const locale = 'nl';
+---
+
+<Base
+  locale={locale}
+  title={outsourcingPage.title.nl}
+  description={outsourcingPage.intro.nl}
+  canonicalPath="/outsourcing-2-2-3/"
+  alternates={{ nl: '/outsourcing-2-2-3/', fr: '/fr/outsourcing-2-2/', es: '/es/outsourcing-2-2-2/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Over ons', path: '/over/' }, { name: 'Outsourcing', path: '/outsourcing-2-2-3/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={outsourcingPage.heading.nl}
+    intro={outsourcingPage.intro.nl}
+    blocks={outsourcingPage.blocks.map((b) => ({ heading: b.heading.nl, body: b.body.nl }))}
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    ctaTitle="Neem vrijblijvend contact met ons op"
+  />
+</Base>

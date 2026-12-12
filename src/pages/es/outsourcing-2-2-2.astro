@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import InstitutionalPage from '@/components/InstitutionalPage.astro';
+import { outsourcingPage } from '@/data/pages';
+import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
+
+const heroImage = '/images/dp-006-externalisation.webp';
+const heroAlt = 'Externalización de la atención al cliente con DP Services';
+
+const locale = 'es';
+---
+
+<Base
+  locale={locale}
+  title={outsourcingPage.title.es}
+  description={outsourcingPage.intro.es}
+  canonicalPath="/es/outsourcing-2-2-2/"
+  alternates={{ nl: '/outsourcing-2-2-3/', fr: '/fr/outsourcing-2-2/', es: '/es/outsourcing-2-2-2/' }}
+  jsonLd={[organizationLd, breadcrumbLd([{ name: 'Inicio', path: '/es/' }, { name: 'Nosotros', path: '/es/a-proposito-de-nosotros/' }, { name: 'Outsourcing', path: '/es/outsourcing-2-2-2/' }])]}
+>
+  <InstitutionalPage
+    locale={locale}
+    title={outsourcingPage.heading.es}
+    intro={outsourcingPage.intro.es}
+    blocks={outsourcingPage.blocks.map((b) => ({ heading: b.heading.es, body: b.body.es }))}
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    ctaTitle="Solicite un presupuesto"
+  />
+</Base>

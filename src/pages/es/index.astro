@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import HomePage from '@/components/HomePage.astro';
+import { organizationLd, websiteLd } from '@/lib/jsonld';
+
+const locale = 'es';
+---
+
+<Base
+  locale={locale}
+  title="DP Services Contact Center"
+  description="DP Services Contact Center es su centro de llamadas offshore en Tánger, Marruecos. Contacto de cliente inbound, outbound y omnicanal 24/7 en varios idiomas, con un 30–50 % de ahorro."
+  canonicalPath="/es/"
+  alternates={{ nl: '/', fr: '/fr/', es: '/es/' }}
+  jsonLd={[organizationLd, websiteLd]}
+>
+  <HomePage locale={locale} />
+</Base>

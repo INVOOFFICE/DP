@@ -1,0 +1,391 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-11T23:17:00.326Z",
+    "totalSourcePages": 62,
+    "migrated": 60,
+    "redirects": 2,
+    "reconstructed": 2
+  },
+  "redirects": {
+    "/nl/diensten/": "/diensten/",
+    "/nl/receptie-dappel/": "/receptie-dappel/"
+  },
+  "entries": [
+    {
+      "oldUrl": "/andere-diensten/",
+      "newUrl": "/andere-diensten/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/blije-medewerkers-blije-klanten/",
+      "newUrl": "/blije-medewerkers-blije-klanten/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/call-the-debiters-2/",
+      "newUrl": "/call-the-debiters-2/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/contact-ons/",
+      "newUrl": "/contact-ons/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/data-entry-backoffice/",
+      "newUrl": "/data-entry-backoffice/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/data-moderatie-verrijking/",
+      "newUrl": "/data-moderatie-verrijking/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/de-cruciale-rol-van-klantenservice-elke-klantinteractie-telt/",
+      "newUrl": "/de-cruciale-rol-van-klantenservice-elke-klantinteractie-telt/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/diensten/",
+      "newUrl": "/diensten/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/email-chat-en-social-media-3/",
+      "newUrl": "/email-chat-en-social-media-3/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/a-proposito-de-nosotros/",
+      "newUrl": "/es/a-proposito-de-nosotros/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/desvio-de-llamadas/",
+      "newUrl": "/es/desvio-de-llamadas/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/fijar-citas/",
+      "newUrl": "/es/fijar-citas/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/generacion-de-leads/",
+      "newUrl": "/es/generacion-de-leads/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/",
+      "newUrl": "/es/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/mesa-de-ayuda/",
+      "newUrl": "/es/mesa-de-ayuda/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/nuestro-enfoque/",
+      "newUrl": "/es/nuestro-enfoque/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/nuestro-personal/",
+      "newUrl": "/es/nuestro-personal/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/nuestros-recursos/",
+      "newUrl": "/es/nuestros-recursos/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/outsourcing-2-2-2/",
+      "newUrl": "/es/outsourcing-2-2-2/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/recepcion-dappel/",
+      "newUrl": "/es/recepcion-dappel/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/servicio-al-cliente/",
+      "newUrl": "/es/servicio-al-cliente/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/servicios/",
+      "newUrl": "/es/servicios/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/televentas-entrantes/",
+      "newUrl": "/es/televentas-entrantes/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/es/televentas-salientes/",
+      "newUrl": "/es/televentas-salientes/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/a-propos/",
+      "newUrl": "/fr/a-propos/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/emission-dappel/",
+      "newUrl": "/fr/emission-dappel/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/generation-des-leads/",
+      "newUrl": "/fr/generation-des-leads/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/helpdesk/",
+      "newUrl": "/fr/helpdesk/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/",
+      "newUrl": "/fr/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/notre-approche/",
+      "newUrl": "/fr/notre-approche/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/notre-personnel/",
+      "newUrl": "/fr/notre-personnel/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/notre-ressources/",
+      "newUrl": "/fr/notre-ressources/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/outsourcing-2-2/",
+      "newUrl": "/fr/outsourcing-2-2/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/prise-de-rendez-vous/",
+      "newUrl": "/fr/prise-de-rendez-vous/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/reception-dappel/",
+      "newUrl": "/fr/reception-dappel/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/service-client/",
+      "newUrl": "/fr/service-client/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/services/",
+      "newUrl": "/fr/services/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/televentes-inbound/",
+      "newUrl": "/fr/televentes-inbound/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/fr/televentes-outbound/",
+      "newUrl": "/fr/televentes-outbound/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/helpdesk-2/",
+      "newUrl": "/helpdesk-2/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/het-maken-van-een-afspraak/",
+      "newUrl": "/het-maken-van-een-afspraak/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/",
+      "newUrl": "/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/klantenservice-uitbesteden/",
+      "newUrl": "/klantenservice-uitbesteden/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/leadgeneratie/",
+      "newUrl": "/leadgeneratie/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/marktstudie/",
+      "newUrl": "/marktstudie/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/nl/diensten/",
+      "newUrl": "/diensten/",
+      "status": "301",
+      "type": "redirect"
+    },
+    {
+      "oldUrl": "/nl/receptie-dappel/",
+      "newUrl": "/receptie-dappel/",
+      "status": "301",
+      "type": "redirect"
+    },
+    {
+      "oldUrl": "/onze-aanpak/",
+      "newUrl": "/onze-aanpak/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/onze-medewerkers/",
+      "newUrl": "/onze-medewerkers/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/onze-middelen/",
+      "newUrl": "/onze-middelen/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/outbound/",
+      "newUrl": "/outbound/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/outsourcing-2-2-3/",
+      "newUrl": "/outsourcing-2-2-3/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/over/",
+      "newUrl": "/over/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/personeelstekort-outsourcing-is-de-oplossing/",
+      "newUrl": "/personeelstekort-outsourcing-is-de-oplossing/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/persoonlijke-assistent/",
+      "newUrl": "/persoonlijke-assistent/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/receptie-dappel/",
+      "newUrl": "/receptie-dappel/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/retentie/",
+      "newUrl": "/retentie/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/telesales-inkomend/",
+      "newUrl": "/telesales-inkomend/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/telesales-uitgaand/",
+      "newUrl": "/telesales-uitgaand/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/vacatures-callcenter/",
+      "newUrl": "/vacatures-callcenter/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/waarom-callcenters-in-tanger/",
+      "newUrl": "/waarom-callcenters-in-tanger/",
+      "status": "200",
+      "type": "migrated"
+    },
+    {
+      "oldUrl": "/waarom-marokko-het-ideale-outsourcingparadijs-is-voor-callcenters/",
+      "newUrl": "/waarom-marokko-het-ideale-outsourcingparadijs-is-voor-callcenters/",
+      "status": "200",
+      "type": "migrated"
+    }
+  ],
+  "reconstructed": [
+    "/fr/contact/",
+    "/es/contactenos/"
+  ]
+}
